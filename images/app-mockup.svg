@@ -1,0 +1,39 @@
+<svg width="300" height="600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Phone Outline -->
+  <rect x="30" y="20" width="240" height="480" rx="20" fill="#333" />
+  <rect x="40" y="40" width="220" height="440" rx="10" fill="#fff" />
+  
+  <!-- App Header -->
+  <rect x="40" y="40" width="220" height="60" fill="#ff3278" />
+  <text x="60" y="75" font-family="Arial" font-size="18" fill="#fff" font-weight="bold">Rahul Club</text>
+  <circle cx="230" cy="70" r="15" fill="#fff" opacity="0.3" />
+  
+  <!-- Navigation Bar -->
+  <rect x="40" y="100" width="220" height="40" fill="#f8f9fa" />
+  <text x="70" y="125" font-family="Arial" font-size="14" fill="#ff3278">Home</text>
+  <text x="130" y="125" font-family="Arial" font-size="14" fill="#666">Classes</text>
+  <text x="200" y="125" font-family="Arial" font-size="14" fill="#666">Profile</text>
+  
+  <!-- Content Area -->
+  <rect x="50" y="150" width="200" height="120" rx="10" fill="#f0f4f8" />
+  <text x="150" y="180" font-family="Arial" font-size="16" text-anchor="middle" fill="#333" font-weight="bold">Today's Classes</text>
+  <rect x="60" y="190" width="180" height="30" rx="5" fill="#fff" />
+  <text x="70" y="210" font-family="Arial" font-size="12" fill="#333">Yoga Basics - 6:00 AM</text>
+  <rect x="60" y="230" width="180" height="30" rx="5" fill="#fff" />
+  <text x="70" y="250" font-family="Arial" font-size="12" fill="#333">HIIT Workout - 7:00 PM</text>
+  
+  <!-- Stats Section -->
+  <rect x="50" y="280" width="95" height="80" rx="10" fill="#ff3278" opacity="0.8" />
+  <text x="97.5" y="310" font-family="Arial" font-size="24" text-anchor="middle" fill="#fff" font-weight="bold">12</text>
+  <text x="97.5" y="330" font-family="Arial" font-size="12" text-anchor="middle" fill="#fff">Classes</text>
+  
+  <rect x="155" y="280" width="95" height="80" rx="10" fill="#4caf50" opacity="0.8" />
+  <text x="202.5" y="310" font-family="Arial" font-size="24" text-anchor="middle" fill="#fff" font-weight="bold">18h</text>
+  <text x="202.5" y="330" font-family="Arial" font-size="12" text-anchor="middle" fill="#fff">Workout</text>
+  
+  <!-- Bottom Navigation -->
+  <rect x="40" y="440" width="220" height="40" fill="#f8f9fa" />
+  <circle cx="70" cy="460" r="10" fill="#ff3278" />
+  <circle cx="150" cy="460" r="10" fill="#ddd" />
+  <circle cx="230" cy="460" r="10" fill="#ddd" />
+</svg>

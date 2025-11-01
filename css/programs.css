@@ -1,0 +1,149 @@
+/* Program Modal Styles */
+
+.program-modal-content {
+    max-width: 800px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 0;
+    border-radius: 10px;
+}
+
+.program-modal-header {
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 60px 30px;
+    position: relative;
+    border-radius: 10px 10px 0 0;
+}
+
+.program-modal-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px 10px 0 0;
+}
+
+.program-modal-header h2,
+.program-modal-header p {
+    position: relative;
+    z-index: 1;
+}
+
+.program-modal-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.program-modal-body {
+    padding: 30px;
+}
+
+.program-description,
+.program-benefits,
+.program-schedule {
+    margin-bottom: 30px;
+}
+
+.program-description h3,
+.program-benefits h3,
+.program-schedule h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.program-benefits ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.program-benefits li {
+    padding: 8px 0;
+    position: relative;
+    padding-left: 25px;
+}
+
+.program-benefits li::before {
+    content: '✓';
+    color: #4CAF50;
+    position: absolute;
+    left: 0;
+    top: 8px;
+    font-weight: bold;
+}
+
+.program-schedule table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.program-schedule th,
+.program-schedule td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.program-schedule th {
+    background-color: #f8f8f8;
+    font-weight: 600;
+}
+
+.program-schedule tr:last-child td {
+    border-bottom: none;
+}
+
+.program-cta {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.program-cta .btn {
+    flex: 1;
+    text-align: center;
+    padding: 12px 20px;
+    font-size: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .program-modal-header {
+        padding: 40px 20px;
+    }
+    
+    .program-modal-header h2 {
+        font-size: 2rem;
+    }
+    
+    .program-modal-body {
+        padding: 20px;
+    }
+    
+    .program-cta {
+        flex-direction: column;
+    }
+    
+    .program-schedule th,
+    .program-schedule td {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Animation for modal */
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal.show .modal-content {
+    transform: translateY(0);
+}

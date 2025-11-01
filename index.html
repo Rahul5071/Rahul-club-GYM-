@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahul Club - Get the Best Fitness Workouts and Gyms</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/programs.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Rahul<span>Club</span></a>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Fitness</a></li>
+                    <li><a href="care.html">Care</a></li>
+                    <li><a href="mind.html">Mind</a></li>
+                    <li><a href="store.html">Store</a></li>
+                </ul>
+            </nav>
+            <div class="nav-buttons">
+                <a href="location.html" class="location"><i class="fas fa-map-marker-alt"></i> Location</a>
+                <a href="#" class="btn btn-primary">Get App</a>
+                <a href="#" class="login" id="loginBtn">Login</a>
+                <a href="#" class="user-profile hidden" id="userProfileBtn">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName">User</span>
+                </a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>For a Healthier and Happier You</h1>
+                <p>At Rahul Club, we make group workouts fun, daily food healthy & tasty, mental fitness easy with yoga & meditation, and medical & lifestyle care hassle-free.</p>
+                <a href="explore.html" class="btn btn-primary">Explore Rahul Club</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Fitness Training">
+            </div>
+        </div>
+    </section>
+
+    <!-- Fitness Programs Section -->
+    <section class="programs">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Fitness Programs</h2>
+                <p>Choose from a variety of group workouts designed by experts</p>
+            </div>
+            <div class="program-cards">
+                <div class="program-card" data-program-type="yoga">
+                    <div class="program-image">
+                        <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Yoga">
+                    </div>
+                    <div class="program-details">
+                        <h3>Yoga</h3>
+                        <p>Improve flexibility, build strength, and find your inner peace</p>
+                        <a href="#" class="btn btn-secondary">Explore</a>
+                    </div>
+                </div>
+                <div class="program-card" data-program-type="strength">
+                    <div class="program-image">
+                        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Strength Training">
+                    </div>
+                    <div class="program-details">
+                        <h3>Strength</h3>
+                        <p>Build muscle, increase metabolism, and improve overall fitness</p>
+                        <a href="#" class="btn btn-secondary">Explore</a>
+                    </div>
+                </div>
+                <div class="program-card" data-program-type="cardio">
+                    <div class="program-image">
+                        <img src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Cardio">
+                    </div>
+                    <div class="program-details">
+                        <h3>Cardio</h3>
+                        <p>Burn calories, improve heart health, and boost your energy</p>
+                        <a href="#" class="btn btn-secondary">Explore</a>
+                    </div>
+                </div>
+                <div class="program-card" data-program-type="dance">
+                    <div class="program-image">
+                        <img src="https://images.unsplash.com/photo-1533681904393-9ab6eee7e408?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Dance Fitness">
+                    </div>
+                    <div class="program-details">
+                        <h3>Dance</h3>
+                        <p>Have fun while getting fit with high-energy dance workouts</p>
+                        <a href="#" class="btn btn-secondary">Explore</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Section -->
+    <section class="membership">
+        <div class="container">
+            <div class="section-header">
+                <h2>Membership Plans</h2>
+                <p>Choose the plan that works best for you</p>
+            </div>
+            <div class="membership-cards">
+                <div class="membership-card">
+                    <div class="membership-header">
+                        <h3>Basic</h3>
+                        <div class="price">
+                            <span class="currency">₹</span>
+                            <span class="amount">1,999</span>
+                            <span class="duration">/month</span>
+                        </div>
+                    </div>
+                    <div class="membership-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Unlimited access to gym</li>
+                            <li><i class="fas fa-check"></i> 2 fitness programs</li>
+                            <li><i class="fas fa-check"></i> Basic health assessment</li>
+                            <li><i class="fas fa-times"></i> Personal training sessions</li>
+                            <li><i class="fas fa-times"></i> Diet consultation</li>
+                        </ul>
+                    </div>
+                    <a href="membership.html" class="btn btn-primary">Choose Plan</a>
+                </div>
+                <div class="membership-card featured">
+                    <div class="membership-header">
+                        <h3>Pro</h3>
+                        <div class="price">
+                            <span class="currency">₹</span>
+                            <span class="amount">3,999</span>
+                            <span class="duration">/month</span>
+                        </div>
+                    </div>
+                    <div class="membership-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Unlimited access to gym</li>
+                            <li><i class="fas fa-check"></i> All fitness programs</li>
+                            <li><i class="fas fa-check"></i> Comprehensive health assessment</li>
+                            <li><i class="fas fa-check"></i> 2 Personal training sessions/month</li>
+                            <li><i class="fas fa-check"></i> Diet consultation</li>
+                        </ul>
+                    </div>
+                    <a href="membership.html" class="btn btn-primary">Choose Plan</a>
+                </div>
+                <div class="membership-card">
+                    <div class="membership-header">
+                        <h3>Elite</h3>
+                        <div class="price">
+                            <span class="currency">₹</span>
+                            <span class="amount">5,999</span>
+                            <span class="duration">/month</span>
+                        </div>
+                    </div>
+                    <div class="membership-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Unlimited access to gym</li>
+                            <li><i class="fas fa-check"></i> All fitness programs</li>
+                            <li><i class="fas fa-check"></i> Premium health assessment</li>
+                            <li><i class="fas fa-check"></i> 5 Personal training sessions/month</li>
+                            <li><i class="fas fa-check"></i> Personalized diet plan</li>
+                        </ul>
+                    </div>
+                    <a href="membership.html" class="btn btn-primary">Choose Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Members Say</h2>
+                <p>Real stories from real people</p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial">
+                    <div class="testimonial-image">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Testimonial 1">
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"Joining Rahul Club was the best decision I made for my fitness journey. The trainers are amazing and the community is so supportive!"</p>
+                        <div class="testimonial-author">
+                            <h4>Priya Sharma</h4>
+                            <span>Member since 2022</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Testimonial 2">
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"I've tried many fitness centers before, but Rahul Club stands out with its variety of programs and professional trainers. Highly recommended!"</p>
+                        <div class="testimonial-author">
+                            <h4>Rahul Mehta</h4>
+                            <span>Member since 2021</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Download Section -->
+    <section class="app-download">
+        <div class="container">
+            <div class="app-content">
+                <h2>Download the Rahul Club App</h2>
+                <p>Book classes, track your workouts, and get personalized recommendations on the go.</p>
+                <div class="app-buttons">
+                    <a href="#" class="app-button">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store">
+                    </a>
+                    <a href="#" class="app-button">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Play Store">
+                    </a>
+                </div>
+            </div>
+            <div class="app-image">
+                <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Rahul Club App">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <a href="index.html">Rahul<span>Club</span></a>
+                    </div>
+                    <p>Making fitness fun and accessible for everyone.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Rahul Club</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Fitness Street, Bangalore, India</li>
+                        <li><i class="fas fa-phone"></i> +91 9876543210</li>
+                        <li><i class="fas fa-envelope"></i> info@rahulclub.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Rahul Club. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Login to Rahul Club</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <div class="form-error" id="loginError"></div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <p class="form-switch">Don't have an account? <a href="#" id="showRegister">Register</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Create an Account</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-error" id="registerError"></div>
+                <button type="submit" class="btn btn-primary">Register</button>
+                <p class="form-switch">Already have an account? <a href="#" id="showLogin">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Classes Modal -->
+    <div class="modal" id="classesModal">
+        <div class="modal-content modal-large">
+            <span class="close-modal">&times;</span>
+            <h2>Available Classes</h2>
+            <div id="classesList" class="classes-list">
+                <!-- Classes will be loaded here dynamically -->
+                <div class="loading">Loading classes...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/programs.js"></script>
+</body>
+</html>

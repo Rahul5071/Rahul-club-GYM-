@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership Plans - Rahul Club</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/programs.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Membership Payment Page Styles */
+        .membership-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0 50px;
+            text-align: center;
+            color: white;
+        }
+
+        .membership-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .membership-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .membership-plans {
+            padding: 50px 0;
+            background-color: #f9f9f9;
+        }
+
+        .plan-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .plan-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 300px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .plan-card.highlighted {
+            border: 2px solid #4CAF50;
+            position: relative;
+        }
+
+        .plan-card.highlighted::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #4CAF50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .plan-name {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #4CAF50;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #666;
+        }
+
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        .plan-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-card .btn {
+            width: 100%;
+            padding: 12px;
+        }
+
+        /* Payment Section */
+        .payment-section {
+            padding: 50px 0;
+        }
+
+        .payment-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .payment-header h2 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .payment-header p {
+            color: #666;
+        }
+
+        .payment-methods {
+            margin-bottom: 30px;
+        }
+
+        .payment-methods h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-option {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option:hover {
+            border-color: #4CAF50;
+        }
+
+        .payment-option.selected {
+            border-color: #4CAF50;
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+
+        .payment-option img {
+            height: 40px;
+            margin-bottom: 10px;
+        }
+
+        .payment-form {
+            margin-top: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .bank-details {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .bank-details p {
+            margin: 10px 0;
+        }
+
+        .bank-details strong {
+            color: #333;
+        }
+
+        .payment-summary {
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding-top: 15px;
+        }
+
+        .payment-actions {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .payment-actions .btn {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Payment Method Content */
+        .payment-method-content {
+            display: none;
+        }
+
+        .payment-method-content.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .plan-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .payment-options {
+                flex-direction: column;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Rahul<span>Club</span></a>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Fitness</a></li>
+                    <li><a href="care.html">Care</a></li>
+                    <li><a href="mind.html">Mind</a></li>
+                    <li><a href="store.html">Store</a></li>
+                </ul>
+            </nav>
+            <div class="nav-buttons">
+                <a href="location.html" class="location"><i class="fas fa-map-marker-alt"></i> Location</a>
+                <a href="#" class="btn btn-primary">Get App</a>
+                <a href="#" class="login" id="loginBtn">Login</a>
+                <a href="#" class="user-profile hidden" id="userProfileBtn">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName">User</span>
+                </a>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Membership Hero Section -->
+    <section class="membership-hero">
+        <div class="container">
+            <h1>Choose Your Membership Plan</h1>
+            <p>Invest in your health and wellness with our flexible membership options designed to fit your lifestyle and goals.</p>
+        </div>
+    </section>
+
+    <!-- Membership Plans Section -->
+    <section class="membership-plans">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Membership Plans</h2>
+                <p>Select the plan that best suits your fitness journey</p>
+            </div>
+            <div class="plan-cards">
+                <div class="plan-card">
+                    <h3 class="plan-name">Basic</h3>
+                    <div class="plan-price">₹1,499 <span>/month</span></div>
+                    <ul class="plan-features">
+                        <li>Access to gym facilities</li>
+                        <li>2 group classes per week</li>
+                        <li>Basic fitness assessment</li>
+                        <li>Locker access</li>
+                        <li>Mobile app access</li>
+                    </ul>
+                    <a href="#payment-section" class="btn btn-primary select-plan" data-plan="Basic" data-price="1499">Choose Plan</a>
+                </div>
+                <div class="plan-card highlighted">
+                    <h3 class="plan-name">Pro</h3>
+                    <div class="plan-price">₹2,499 <span>/month</span></div>
+                    <ul class="plan-features">
+                        <li>Unlimited gym access</li>
+                        <li>Unlimited group classes</li>
+                        <li>2 personal training sessions</li>
+                        <li>Nutrition consultation</li>
+                        <li>Locker and towel service</li>
+                        <li>Mobile app access</li>
+                    </ul>
+                    <a href="#payment-section" class="btn btn-primary select-plan" data-plan="Pro" data-price="2499">Choose Plan</a>
+                </div>
+                <div class="plan-card">
+                    <h3 class="plan-name">Elite</h3>
+                    <div class="plan-price">₹3,999 <span>/month</span></div>
+                    <ul class="plan-features">
+                        <li>24/7 gym access</li>
+                        <li>Unlimited group classes</li>
+                        <li>4 personal training sessions</li>
+                        <li>Customized nutrition plan</li>
+                        <li>Spa & sauna access</li>
+                        <li>Premium locker and towel service</li>
+                        <li>Priority class booking</li>
+                        <li>Guest passes (2 per month)</li>
+                    </ul>
+                    <a href="#payment-section" class="btn btn-primary select-plan" data-plan="Elite" data-price="3999">Choose Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="payment-section" id="payment-section">
+        <div class="container">
+            <div class="payment-container">
+                <div class="payment-header">
+                    <h2>Complete Your Membership</h2>
+                    <p>You're just a few steps away from starting your fitness journey</p>
+                </div>
+                
+                <div class="selected-plan-info">
+                    <h3>Selected Plan: <span id="selectedPlanName">Pro</span></h3>
+                    <p>Monthly Fee: ₹<span id="selectedPlanPrice">2499</span></p>
+                </div>
+                
+                <div class="payment-methods">
+                    <h3>Choose Payment Method</h3>
+                    <div class="payment-options">
+                        <div class="payment-option selected" data-method="paytm">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Paytm_logo.png" alt="Paytm">
+                            <p>Paytm</p>
+                        </div>
+                        <div class="payment-option" data-method="phonepe">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/PhonePe_Logo.png/800px-PhonePe_Logo.png" alt="PhonePe">
+                            <p>PhonePe</p>
+                        </div>
+                        <div class="payment-option" data-method="bank">
+                            <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Bank Transfer">
+                            <p>Bank Transfer</p>
+                        </div>
+                        <div class="payment-option" data-method="card">
+                            <img src="https://cdn-icons-png.flaticon.com/512/179/179457.png" alt="Credit/Debit Card">
+                            <p>Card</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Paytm Payment Form -->
+                <div class="payment-method-content active" id="paytm-payment">
+                    <div class="form-group">
+                        <label for="paytm-number">Paytm Mobile Number</label>
+                        <input type="tel" id="paytm-number" placeholder="Enter your Paytm registered mobile number">
+                    </div>
+                    <div class="form-group">
+                        <label for="paytm-name">Full Name</label>
+                        <input type="text" id="paytm-name" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="paytm-email">Email Address</label>
+                        <input type="email" id="paytm-email" placeholder="Enter your email address">
+                    </div>
+                </div>
+                
+                <!-- PhonePe Payment Form -->
+                <div class="payment-method-content" id="phonepe-payment">
+                    <div class="form-group">
+                        <label for="phonepe-number">PhonePe Mobile Number</label>
+                        <input type="tel" id="phonepe-number" placeholder="Enter your PhonePe registered mobile number">
+                    </div>
+                    <div class="form-group">
+                        <label for="phonepe-name">Full Name</label>
+                        <input type="text" id="phonepe-name" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="phonepe-email">Email Address</label>
+                        <input type="email" id="phonepe-email" placeholder="Enter your email address">
+                    </div>
+                </div>
+                
+                <!-- Bank Transfer Form -->
+                <div class="payment-method-content" id="bank-payment">
+                    <div class="bank-details">
+                        <h4>Bank Account Details</h4>
+                        <p><strong>Account Name:</strong> Rahul Fitness Club Pvt Ltd</p>
+                        <p><strong>Account Number:</strong> 1234567890123456</p>
+                        <p><strong>IFSC Code:</strong> SBIN0001234</p>
+                        <p><strong>Bank Name:</strong> State Bank of India</p>
+                        <p><strong>Branch:</strong> Mumbai Main Branch</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="bank-reference">Transaction Reference Number</label>
+                        <input type="text" id="bank-reference" placeholder="Enter your bank transaction reference number">
+                    </div>
+                    <div class="form-group">
+                        <label for="bank-date">Transaction Date</label>
+                        <input type="date" id="bank-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="bank-name">Full Name</label>
+                        <input type="text" id="bank-name" placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="bank-email">Email Address</label>
+                        <input type="email" id="bank-email" placeholder="Enter your email address">
+                    </div>
+                </div>
+                
+                <!-- Card Payment Form -->
+                <div class="payment-method-content" id="card-payment">
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card-expiry">Expiry Date</label>
+                            <input type="text" id="card-expiry" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <label for="card-cvv">CVV</label>
+                            <input type="text" id="card-cvv" placeholder="123">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-name">Cardholder Name</label>
+                        <input type="text" id="card-name" placeholder="Enter cardholder name">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-email">Email Address</label>
+                        <input type="email" id="card-email" placeholder="Enter your email address">
+                    </div>
+                </div>
+                
+                <div class="payment-summary">
+                    <h3>Payment Summary</h3>
+                    <div class="summary-row">
+                        <span>Plan Fee</span>
+                        <span>₹<span id="summaryPlanPrice">2499</span></span>
+                    </div>
+                    <div class="summary-row">
+                        <span>GST (18%)</span>
+                        <span>₹<span id="summaryTax">449.82</span></span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Total Amount</span>
+                        <span>₹<span id="summaryTotal">2948.82</span></span>
+                    </div>
+                </div>
+                
+                <div class="payment-actions">
+                    <button class="btn btn-primary" id="completePayment">Complete Payment</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>Rahul<span>Club</span></h2>
+                    <p>For a healthier and happier you</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Company</h3>
+                        <ul>
+                            <li><a href="explore.html">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Press</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Support</h3>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Connect</h3>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Rahul Club. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Payment Success Modal -->
+    <div class="modal" id="paymentSuccessModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div style="text-align: center; padding: 20px;">
+                <i class="fas fa-check-circle" style="font-size: 60px; color: #4CAF50; margin-bottom: 20px;"></i>
+                <h2>Payment Successful!</h2>
+                <p>Thank you for your payment. Your membership has been activated successfully.</p>
+                <p>A confirmation email has been sent to your registered email address.</p>
+                <div style="margin-top: 30px;">
+                    <a href="index.html" class="btn btn-primary">Return to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <div class="form-error" id="loginError"></div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <p class="form-switch">Don't have an account? <a href="#" id="showRegister">Register</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Create an Account</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-error" id="registerError"></div>
+                <button type="submit" class="btn btn-primary">Register</button>
+                <p class="form-switch">Already have an account? <a href="#" id="showLogin">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Success Modal -->
+    <div class="modal" id="paymentSuccessModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div style="text-align: center; padding: 20px;">
+                <i class="fas fa-check-circle" style="font-size: 60px; color: #4CAF50; margin-bottom: 20px;"></i>
+                <h2>Payment Successful!</h2>
+                <p>Thank you for joining Rahul Club. Your membership is now active.</p>
+                <p>A confirmation email has been sent to your registered email address.</p>
+                <button class="btn btn-primary" style="margin-top: 20px;" onclick="window.location.href='index.html'">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Default selected plan
+            let selectedPlan = 'Pro';
+            let selectedPrice = 2499;
+            updatePaymentSummary(selectedPrice);
+            
+            // Plan selection
+            const planButtons = document.querySelectorAll('.select-plan');
+            planButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    selectedPlan = this.getAttribute('data-plan');
+                    selectedPrice = parseInt(this.getAttribute('data-price'));
+                    
+                    document.getElementById('selectedPlanName').textContent = selectedPlan;
+                    document.getElementById('selectedPlanPrice').textContent = selectedPrice;
+                    updatePaymentSummary(selectedPrice);
+                    
+                    // Scroll to payment section
+                    document.getElementById('payment-section').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+            
+            // Payment method selection
+            const paymentOptions = document.querySelectorAll('.payment-option');
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Show corresponding payment form
+                    const method = this.getAttribute('data-method');
+                    const paymentForms = document.querySelectorAll('.payment-method-content');
+                    paymentForms.forEach(form => form.classList.remove('active'));
+                    document.getElementById(`${method}-payment`).classList.add('active');
+                });
+            });
+            
+            // Complete payment button
+            document.getElementById('completePayment').addEventListener('click', function() {
+                // Show success modal
+                document.getElementById('paymentSuccessModal').classList.add('show');
+            });
+            
+            // Close modals
+            const closeButtons = document.querySelectorAll('.close-modal');
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.closest('.modal').classList.remove('show');
+                });
+            });
+            
+            // Update payment summary
+            function updatePaymentSummary(price) {
+                const tax = price * 0.18;
+                const total = price + tax;
+                
+                document.getElementById('summaryPlanPrice').textContent = price;
+                document.getElementById('summaryTax').textContent = tax.toFixed(2);
+                document.getElementById('summaryTotal').textContent = total.toFixed(2);
+            }
+        });
+    </script>
+</body>
+</html>

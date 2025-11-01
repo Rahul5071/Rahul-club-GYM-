@@ -1,0 +1,11 @@
+<svg width="160" height="50" xmlns="http://www.w3.org/2000/svg">
+  <rect width="160" height="50" rx="8" fill="#000" />
+  <g transform="translate(10, 10)">
+    <path d="M10 5 L25 15 L10 25 Z" fill="#fff" />
+    <path d="M12 5 L30 5 L20 15 Z" fill="#4caf50" />
+    <path d="M12 25 L30 25 L20 15 Z" fill="#ff3278" />
+    <path d="M30 5 L30 25 L20 15 Z" fill="#ffc107" />
+  </g>
+  <text x="50" y="20" font-family="Arial" font-size="10" fill="#fff">GET IT ON</text>
+  <text x="50" y="35" font-family="Arial" font-size="16" font-weight="bold" fill="#fff">Google Play</text>
+</svg>
